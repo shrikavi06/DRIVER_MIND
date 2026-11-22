@@ -1,0 +1,7 @@
+Task,Metric,MTL_V2,STL_V2
+Drowsiness,Accuracy,0.7791,0.843
+Drowsiness,Macro-F1,0.5826,0.7498
+Gaze,Accuracy,0.8666,0.8536
+Gaze,Macro-F1,0.8359,0.7701
+Distraction,Micro-F1,0.5171,0.6137
+Distraction,Macro-F1,0.3364,0.3543

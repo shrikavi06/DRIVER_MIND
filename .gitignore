@@ -218,3 +218,79 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# DRIVER MIND: raw data and local-only audit artifacts
+# Never commit original dataset videos, annotations, or archives.
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
+# Dataset annotation files may contain sensitive recording metadata.
+ann_*.json
+*_ann_drowsiness.json
+*_ann_distraction.json
+
+# Local backups and private audit manifests.
+*.py.bak
+data/metadata/manifests/recordings_manifest.csv
+
+# Test and coverage artifacts.
+.pytest_cache/
+
+# Local backups of generated metadata reports
+data/metadata/manifests/*.md.bak
+
+# DRIVER MIND: generated processed frames
+data/processed/**/frames/
+data/processed/**/*.jpg
+data/processed/**/*.jpeg
+data/processed/**/*.png
+
+# DRIVER MIND: model checkpoints and weights
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+
+# DRIVER MIND: local dataset audit manifests
+data/metadata/manifests_seven_drivers/
+
+# DRIVER MIND deployment: include only required model checkpoints
+!checkpoints/
+!checkpoints/driver_mind_stl_v5_drowsiness_best.pt
+!checkpoints/driver_mind_stl_v5_distraction_best.pt
+!checkpoints/driver_mind_stl_v5_gaze_best.pt
+!checkpoints/driver_mind_mtl_7driver_v2_best.pt
+
+# DRIVER MIND deployment: include only selected evaluation assets
+!outputs/
+outputs/*
+!outputs/final_results_v1/
+!outputs/gradcam_7driver/
+outputs/final_results_v1/*
+!outputs/final_results_v1/consolidated_test_metrics.csv
+!outputs/final_results_v1/01_mtl_vs_stl_performance.png
+!outputs/final_results_v1/02_confusion_matrices.png
+!outputs/final_results_v1/03_behavior_class_f1.png
+outputs/gradcam_7driver/*
+!outputs/gradcam_7driver/stl/
+!outputs/gradcam_7driver/mtl_v2/
+outputs/gradcam_7driver/stl/*
+!outputs/gradcam_7driver/stl/drowsiness.png
+!outputs/gradcam_7driver/stl/distraction.png
+!outputs/gradcam_7driver/stl/gaze.png
+outputs/gradcam_7driver/mtl_v2/*
+!outputs/gradcam_7driver/mtl_v2/drowsiness.png
+!outputs/gradcam_7driver/mtl_v2/distraction.png
+!outputs/gradcam_7driver/mtl_v2/gaze.png
+
+# Local-only files
+.DS_Store
+data/
+upload_files/
+requirements_local.txt
